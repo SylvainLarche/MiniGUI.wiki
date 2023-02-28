@@ -63,3 +63,4 @@
 * Adv\LetoDbf\Server         CLASS HApp
 * Adv\TestMP3Info            CLASS TMP3Info
 * Adv\TaskBarNotifier        CLASS TTaskbarNotifier, TTimer 
+* Adv\TDatabase              CLASS TDatabase, TData From TDatabase
