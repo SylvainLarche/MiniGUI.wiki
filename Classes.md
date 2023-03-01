@@ -6,6 +6,12 @@
 | h_Registry.prg         | TReg32                   |       |
 | h_TaskDlg           | TSimpleTaskDialog       |       |
 | h_Gif89.prg         | TGif       |       |
+
+
+
+# MiniGUI\Source
+| Location          | CLASS Name                | Description   |
+| :---              | :---                      |          ---: |
 | h_Objects.prg         | THmgData |       |
 | h_Objects.prg         | TIniData Inherit THmgData  |       |
 | h_Objects.prg         | TWndData |       |
@@ -43,4 +49,4 @@
 | TSmtp.prg       | TSmtp      |       |
 | TSocket.prg       | TSocket     |       |
 
-
+#
