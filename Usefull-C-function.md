@@ -356,7 +356,235 @@ HB_FUNC( GETCLIENTHEIGHT )
 #pragma ENDDUMP
 
 //------------------------------------------------------------------------------
+#pragma BEGINDUMP
+
+#include "mgdefs.h"
+
+HB_FUNC( CREATECOMPATIBLEDC )
+{
+   HDC hdc = ( HDC ) ( LONG_PTR ) HB_PARNL( 1 );
+   HDC hdc_mem;
+
+   if( GetObjectType( hdc ) == OBJ_DC || GetObjectType( hdc ) == OBJ_MEMDC )
+      hdc_mem = CreateCompatibleDC( hdc );
+   else
+      hdc_mem = CreateCompatibleDC( NULL );
+
+   HB_RETNL( ( LONG_PTR ) hdc_mem );
+}
+
+HB_FUNC( DELETEDC )
+{
+   HDC hdc = ( HDC ) ( LONG_PTR ) HB_PARNL( 1 );
+
+   HB_RETNL( ( LONG_PTR ) DeleteDC( hdc ) );
+}
+
+#pragma ENDDUMP
+
 //------------------------------------------------------------------------------
+#pragma BEGINDUMP
+
+#include <mgdefs.h>
+#include <commctrl.h>
+
+#define HDF_SORTDOWN  0x0200
+#define HDF_SORTUP    0x0400
+
+//GridHeader_SetSort(nHWndLV, nColumn[, nType /*0==none, positive==UP arrow or negative==DOWN arrow*/]) -> nType (previous setting)
+HB_FUNC ( GRIDHEADER_SETSORT )
+{
+   HWND   hWndHD = (HWND) SendMessage((HWND) HB_PARNL(1), LVM_GETHEADER, 0, 0);
+   INT    nItem  = hb_parni(2) - 1;
+   INT    nType;
+   HDITEM hdItem;
+
+   hdItem.mask = HDI_FORMAT;
+
+   SendMessage(hWndHD, HDM_GETITEM, nItem, (LPARAM) &hdItem);
+
+   if (hdItem.fmt & HDF_SORTUP)
+      hb_retni(1);
+   else if (hdItem.fmt & HDF_SORTDOWN)
+      hb_retni(-1);
+   else
+      hb_retni(0);
+
+   if ((hb_pcount() > 2) && HB_ISNUM(3))
+   {
+      nType = hb_parni(3);
+
+      if (nType == 0)
+        hdItem.fmt &= ~(HDF_SORTDOWN | HDF_SORTUP);
+      else if (nType > 0)
+        hdItem.fmt = (hdItem.fmt & ~HDF_SORTDOWN) | HDF_SORTUP;
+      else
+        hdItem.fmt = (hdItem.fmt & ~HDF_SORTUP) | HDF_SORTDOWN;
+
+      SendMessage(hWndHD, HDM_SETITEM, nItem, (LPARAM) &hdItem);
+   }
+}
+
+#pragma ENDDUMP
+ 
+see sample MinuGUI\Samples\advanced\GridSort
+
+//------------------------------------------------------------------------------
+#pragma BEGINDUMP
+
+#include <mgdefs.h>
+
+HB_FUNC( LOADMAINICON )
+{
+	HICON himage;
+	HINSTANCE hInstance  = ( HINSTANCE ) HB_PARNL( 1 );  // handle to application instance
+	WORD      wIconName  = ( WORD )      hb_parni( 2 );  // resource identifier
+
+	himage = ( HICON ) LoadImage( hInstance, MAKEINTRESOURCE( wIconName ), IMAGE_ICON,
+				0, 0, LR_DEFAULTCOLOR );
+
+	HB_RETNL( ( LONG_PTR ) himage );
+}
+
+#pragma ENDDUMP
+
+see sample MiniGUI\SAMPLES\BASIC\TimerDLL
+//------------------------------------------------------------------------------
+#pragma BEGINDUMP
+
+#include <windows.h>
+#include "hbapi.h"
+
+HB_FUNC ( INTERACTIVEMOVEHANDLE )
+{
+   keybd_event(
+     VK_RIGHT, // virtual-key code
+           0,  // hardware scan code
+           0,  // flags specifying various function options
+           0   // additional data associated with keystroke
+      );
+   keybd_event(
+      VK_LEFT, // virtual-key code
+           0,  // hardware scan code
+           0,  // flags specifying various function options
+           0   // additional data associated with keystroke
+      );
+
+   SendMessage( ( HWND ) hb_parnl(1), WM_SYSCOMMAND, SC_MOVE, 10 );
+}
+
+#pragma ENDDUMP
+
+See sample MiniGUI\SAMPLES\Applications\GAME_15
+//------------------------------------------------------------------------------
+#pragma BEGINDUMP
+
+#include <mgdefs.h>
+
+HB_FUNC( HB_LOADSTRING )
+{
+   LPSTR cBuffer;
+
+   cBuffer = GlobalAlloc( GPTR, 255 );
+   LoadString( GetModuleHandle( NULL ), hb_parni( 1 ), cBuffer, 254 );
+
+   hb_retc( cBuffer );
+   GlobalFree( cBuffer );
+}
+
+HB_FUNC( PAINTCHILDWINDOW )
+{
+   HWND hwnd = (HWND) HB_PARNL( 1 );
+   RECT r;
+   PAINTSTRUCT ps;
+   HDC hDC = BeginPaint( hwnd, &ps );
+
+   GetClientRect( hwnd, &r );
+
+   hb_retni( DrawText( hDC, ( LPCTSTR ) hb_parc( 2 ), -1, &r, DT_CENTER | DT_VCENTER | DT_SINGLELINE ) );
+
+   EndPaint( hwnd, &ps );
+}
+
+#pragma ENDDUMP
+
+see sample MiniGUI\SAMPLES\Advanced\FrameWork
+
+//------------------------------------------------------------------------------
+#pragma begindump
+
+#define _WIN32_IE      0x0500
+#define _WIN32_WINNT   0x501
+
+#include <mgdefs.h>
+#include <commctrl.h>
+
+//******************************************************************************
+// LISTVIEW_SETCOLUMNJUSTIFY (ControlHandle, nCol, nJustify)
+HB_FUNC ( LISTVIEW_SETCOLUMNJUSTIFY )
+{
+   LV_COLUMN   COL;
+   COL.mask = LVCF_FMT;
+   COL.fmt  = hb_parni(3);
+   ListView_SetColumn ((HWND) hb_parnl(1), hb_parni(2), &COL);
+}
+
+
+//******************************************************************************
+// LISTVIEW_GETCOLUMNORDERARRAY (ControlHandle, nColumnCount) --> Return Array: {Column Order}
+HB_FUNC ( LISTVIEW_GETCOLUMNORDERARRAY )
+{
+   int i, *p;
+   p = (int*) GlobalAlloc (GMEM_FIXED | GMEM_ZEROINIT, sizeof(int)*hb_parni(2));
+   ListView_GetColumnOrderArray ((HWND) hb_parnl(1), hb_parni(2), (int*) p);
+   hb_reta (hb_parni(2));
+   for( i= 0; i < hb_parni(2); i++ )
+        HB_STORNI( (int)(*(p+i))+1, -1, i+1);
+   GlobalFree (p);
+}
+
+
+//******************************************************************************
+// LISTVIEW_SETCOLUMNORDERARRAY (ControlHandle, nColumnCount, aArrayOrder)
+HB_FUNC ( LISTVIEW_SETCOLUMNORDERARRAY )
+{
+   int i, *p;
+   PHB_ITEM aArray;
+   aArray = hb_param (3, HB_IT_ARRAY);
+   p = (int*) GlobalAlloc (GMEM_FIXED | GMEM_ZEROINIT, sizeof(int)*hb_parni(2));
+   for( i= 0; i < hb_parni(2); i++ )
+        *(p+i) = (int) hb_arrayGetNI (aArray, i+1)-1;
+   ListView_SetColumnOrderArray ((HWND) hb_parnl(1), hb_parni(2), (int*) p);
+   GlobalFree (p);
+}
+
+
+//******************************************************************************
+// LISTVIEW_SETBKIMAGE (ControlHandle, hBitmap, yOffset, xOffset, nFlag)
+HB_FUNC ( LISTVIEW_SETBKIMAGE )
+{
+   LVBKIMAGE plBackImage;
+   ULONG flag = hb_parnl(5);
+
+   plBackImage.ulFlags = LVBKIF_SOURCE_NONE;
+   if (flag == 1)
+      plBackImage.ulFlags =  LVBKIF_SOURCE_HBITMAP | LVBKIF_STYLE_NORMAL;
+
+   if (flag == 2)
+       plBackImage.ulFlags =  LVBKIF_SOURCE_HBITMAP | LVBKIF_STYLE_TILE;
+
+   plBackImage.hbm = (HBITMAP) hb_parnl(2);
+   plBackImage.pszImage = NULL;
+   plBackImage.cchImageMax = 0;
+   plBackImage.yOffsetPercent = hb_parni(3);
+   plBackImage.xOffsetPercent = hb_parni(4);
+
+   ListView_SetBkImage ((HWND) hb_parnl(1), &plBackImage);
+}
+
+#pragma enddump
+
+see sample MiniGUI\SAMPLES\Advanced\DynamicGrid
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
