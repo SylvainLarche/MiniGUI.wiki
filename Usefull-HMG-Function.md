@@ -1,13 +1,14 @@
-* **HMG_DbfToArray()  ➜ ?**
-* **HMG_ArrayToDbf()  ➜ ?**
-* **HMG_DbfToExcel()  ➜ ?**
-* **HMG_DbfStruct()   ➜ ?**
-* **HMG_RecToHash()   ➜ ?**
-* **HMG_HashToRec()   ➜ ?**
-* **DbfCopyRec()      ➜ ?**
-* **DbfModStru()      ➜ ?**
+* **HMG_DbfToArray( cFieldList, bFor, bWhile, nNext, nRec, lRest )  ➜ ?**
+* **HMG_ArrayToDbf( aData, cFieldList, bProgress )  ➜ ?**
+* **HMG_DbfToExcel( cFieldList, aHeader, bFor, bWhile, nNext, nRec, lRest )  ➜ ?**
+* **HMG_DbfStruct( cFileName )   ➜ ?**
+* **HMG_RecToHash( cFieldList, cNames ) ➜ ?**
+* **HMG_HashToRec( hRec, cFieldList )   ➜ ?**
+
+* **DbfCopyRec( cnTargetArea, lAppend ) ➜ ?**
+* **DbfModStru( cDbfName, aModStru )    ➜ ?**
 * **HMG_Rgb2n( aColor )➜ ?**
-* **HMG_Alert( cText, \[<aOptions>], \[<cTitle>], \[<nType>], \[<cIcoName>], \[<nIcoSize>], \[<aBtnColors>], \[<bInit>], \[<lClosable>], \[<cFontName>]] ) ➜ ?**
+* **HMG_Alert( cText, [<aOptions>], [<cTitle>], [<nType>], [<cIcoName>], [<nIcoSize>], [<aBtnColors>], [<bInit>], [<lClosable>], [<cFontName>]] ) ➜ ?**
 
     cText      -> As in Clipper, let's separate the lines with semicolon
 
@@ -33,13 +34,13 @@
     bInit      -> optional initial block of code for additional tuning
 
 * **HMG_IsUTF8WithBOM( cText ) ➜ ?**
-* **HMG_SaveImage()➜ ?**
+* **HMG_SaveImage( FileName, cOutName, cEncoder, nJpgQuality, aOutSize )➜ ?**
 * **HMG_n2RGB()➜ ?**
 * **HMG_SysWait()➜ ?**
 * **HMG_SetMousePos()➜ ?**
 * **HMG_MouseGet()➜ ?**
 * **HMG_MouseSet()➜ ?**
-* **HMG_GetFormControls()➜ ?**
+* **HMG_GetFormControls( cFormName, cUserType )➜ ?**
 * **HMG_ChangeWindowStyle()➜ ?**
 * **HMG_StrCmp()➜ ?**
 * **HMG_Upper()➜ ?**
@@ -49,6 +50,16 @@
 * **HMG_KeyboardClearBuffer()➜ ?**
 * **HMG_MouseClearBuffer()➜ ?**
 * **HMG_UTF8RemoveBOM()➜ ?**
-* **HMG_ClrToHTML()➜ ?**
-* **HMG_FileCopy()➜ ?**
+* **HMG_ClrToHTML( nClr )➜ ?**
+* **HMG_FileCopy( cSourceFile, cTargetFile, nBuffer, bEval )➜ ?**
+* **HMG_IsEqualArr( aTemp, Value ) ➜ .T.**
+* **HMG_IsDigit( cText ) ➜ ?**
+* **HMG_IsAlpha( cText ) ➜ ?**
+* **HMG_GetForms( cType, lObj ) ➜ ?**
+
+
+    
+
+
+
 
