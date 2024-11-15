@@ -7,7 +7,7 @@
 * **DbfCopyRec()      ➜ ?**
 * **DbfModStru()      ➜ ?**
 * **HMG_Rgb2n( aColor )➜ ?**
-* **HMG_Alert( cText, [[<aOptions>]], [[<cTitle>]], [[<nType>]], [[<cIcoName>]], [[<nIcoSize>]], [[<aBtnColors>]], [[<bInit>]], [[<lClosable>]], [[<cFontName>]] ) ➜ ?**
+* **HMG_Alert( cText, \[<aOptions>], \[<cTitle>], \[<nType>], \[<cIcoName>], \[<nIcoSize>], \[<aBtnColors>], \[<bInit>], \[<lClosable>], \[<cFontName>]] ) ➜ ?**
 
     cText      -> As in Clipper, let's separate the lines with semicolon
 
