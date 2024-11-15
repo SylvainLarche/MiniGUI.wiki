@@ -1,4 +1,4 @@
-Welcome to the MiniGUI wiki!
+Welcome to my MiniGUI wiki!
 
 I am starting to build some usefull documentation for MiniGUI
 hope this helps someone
