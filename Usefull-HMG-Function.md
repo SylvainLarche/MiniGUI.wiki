@@ -7,7 +7,7 @@
 * **DbfCopyRec()     ➜ ?**
 * **DbfModStru()     ➜ ?**
 * **HMG_Rgb2n(aColor)➜ ?**
-* **HMG_Alert()      ➜ ?**
+* **HMG_Alert(cMsg, aOptions, cTitle, nType, xIcon, nSize, aColors, bInit, lClosable)      ➜ ?**
 * **HMG_IsUTF8WithBOM( cText ) ➜ ?**
 * **HMG_SaveImage()➜ ?**
 * **HMG_n2RGB()➜ ?**
