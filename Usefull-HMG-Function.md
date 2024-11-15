@@ -1,4 +1,4 @@
-HMG_DbfToArray()
+HMG_DbfToArray() -> aDbf
 HMG_ArrayToDbf()
 HMG_DbfToExcel()
 HMG_DbfStruct()
