@@ -1,13 +1,37 @@
-* **HMG_DbfToArray() ➜ ?**
-* **HMG_ArrayToDbf() ➜ ?**
-* **HMG_DbfToExcel() ➜ ?**
-* **HMG_DbfStruct()  ➜ ?**
-* **HMG_RecToHash()  ➜ ?**
-* **HMG_HashToRec()  ➜ ?**
-* **DbfCopyRec()     ➜ ?**
-* **DbfModStru()     ➜ ?**
-* **HMG_Rgb2n(aColor)➜ ?**
-* **HMG_Alert(cMsg, aOptions, cTitle, nType, xIcon, nSize, aColors, bInit, lClosable)      ➜ ?**
+* **HMG_DbfToArray()  ➜ ?**
+* **HMG_ArrayToDbf()  ➜ ?**
+* **HMG_DbfToExcel()  ➜ ?**
+* **HMG_DbfStruct()   ➜ ?**
+* **HMG_RecToHash()   ➜ ?**
+* **HMG_HashToRec()   ➜ ?**
+* **DbfCopyRec()      ➜ ?**
+* **DbfModStru()      ➜ ?**
+* **HMG_Rgb2n( aColor )➜ ?**
+* **HMG_Alert( cText, [<aOptions>], [<cTitle>], [<nType>], [<cIcoName>], [<nIcoSize>], [<aBtnColors>], [<bInit>], [<lClosable>], [<cFontName>] ) ➜ ?**
+
+    cText      -> As in Clipper, let's separate the lines with semicolon
+
+    aOptions   -> same as in Clipper
+               -> if you pass a numeric value
+                  wait so many seconds and cancel only
+                  if a button is pressed, it stops waiting and ends
+
+    cTitle     -> the title of the window, by default it leaves "Attention"
+
+    nType      -> 1, 2, 3, 4
+                  if aOptions has only one and is not passed nType
+                  this one is equal 1
+                  if aOptions has two or more and is not passed nType
+                  this is equal 2
+
+    cIcoName   -> optional an icon's name defined by user
+
+    nIcoSize   -> 32 [default], 48, 64 optional an icon's size
+
+    aBtnColors -> optional array of colors for the buttons
+
+    bInit      -> optional initial block of code for additional tuning
+
 * **HMG_IsUTF8WithBOM( cText ) ➜ ?**
 * **HMG_SaveImage()➜ ?**
 * **HMG_n2RGB()➜ ?**
