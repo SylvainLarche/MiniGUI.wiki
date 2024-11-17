@@ -34,23 +34,23 @@
     bInit      -> optional initial block of code for additional tuning
 
 * **HMG_IsUTF8WithBOM( cText ) ➜ ?**
-* **HMG_SaveImage( FileName, cOutName, cEncoder, nJpgQuality, aOutSize )➜ ?**
-* **HMG_n2RGB( nClr )➜ aClr **
-* **HMG_SysWait( nDelay )➜ ?**
-* **HMG_SetMousePos( nHandle, y1, x1 )➜ {c,r}**
-* **HMG_MouseGet()➜ {x,y}**
-* **HMG_MouseSet( aXY )➜ aXYOld **
+* **HMG_SaveImage( FileName, cOutName, cEncoder, nJpgQuality, aOutSize ) ➜ ?**
+* **HMG_n2RGB( nClr ) ➜ aClr ?**
+* **HMG_SysWait( nDelay ) ➜ ?**
+* **HMG_SetMousePos( nHandle, y1, x1 ) ➜ {c,r} ?**
+* **HMG_MouseGet() ➜ {x,y} ?**
+* **HMG_MouseSet( aXY ) ➜ aXYOld ?**
 * **HMG_GetFormControls( cFormName, cUserType ) ➜ ?**
 * **HMG_ChangeWindowStyle() ➜ ?**
-* **HMG_StrCmp(Text1 , Text2 , [ lCaseSensitive ] ) ➜ CmpValue **
+* **HMG_StrCmp(Text1 , Text2 , [ lCaseSensitive ] ) ➜ CmpValue ?**
 * **HMG_Upper( cMsg ) ➜ ?**
 * **HMG_Lower( cMsg ) ➜ ?**
 * **HMG_IsLower( cMsg ) ➜ ?**
-* **HMG_LoadImage()➜ ?**
-* **HMG_KeyboardClearBuffer()➜ ?**
-* **HMG_MouseClearBuffer()➜ ?**
-* **HMG_UTF8RemoveBOM()➜ ?**
-* **HMG_ClrToHTML( nClr )➜ ?**
+* **HMG_LoadImage() ➜ ?**
+* **HMG_KeyboardClearBuffer() ➜ ?**
+* **HMG_MouseClearBuffer() ➜ ?**
+* **HMG_UTF8RemoveBOM() ➜ ?**
+* **HMG_ClrToHTML( nClr ) ➜ ?**
 * **HMG_FileCopy( cSourceFile, cTargetFile, nBuffer, bEval )➜ ?**
 * **HMG_IsEqualArr( aTemp, Value ) ➜ .T.**
 * **HMG_IsDigit( cText ) ➜ ?**
