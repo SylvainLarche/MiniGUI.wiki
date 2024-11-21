@@ -44,8 +44,19 @@
 * **HMG_ChangeWindowStyle() ➜ ?**
 * **HMG_StrCmp(Text1 , Text2 , [ lCaseSensitive ] ) ➜ CmpValue ?**
 * **HMG_Upper( cMsg ) ➜ ?**
+
+  Wrapper to encapsulate UNICODE code
 * **HMG_Lower( cMsg ) ➜ ?**
+
+  Wrapper to encapsulate UNICODE code
+* **HMG_IsUpper( cMsg ) ➜ ?**
+
+  Wrapper to encapsulate UNICODE code
+
 * **HMG_IsLower( cMsg ) ➜ ?**
+
+  Wrapper to encapsulate UNICODE code
+
 * **HMG_LoadImage() ➜ ?**
 * **HMG_KeyboardClearBuffer() ➜ ?**
 * **HMG_MouseClearBuffer() ➜ ?**
@@ -56,6 +67,10 @@
 * **HMG_IsDigit( cText ) ➜ ?**
 * **HMG_IsAlpha( cText ) ➜ ?**
 * **HMG_GetForms( cType, lObj ) ➜ ?**
+
+HMG_IsWindowStyle()
+  nPos := aScan(aLabel, { |a1| HMG_IsWindowStyle( a1[LABEL_HWND], WS_BORDER) } )
+
 
 
     
