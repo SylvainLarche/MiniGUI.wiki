@@ -72,8 +72,16 @@ HMG_IsWindowStyle()
   nPos := aScan(aLabel, { |a1| HMG_IsWindowStyle( a1[LABEL_HWND], WS_BORDER) } )
 
 
+GetControlIndex( ControlName, ParentForm )
+GetControlName( ControlName, ParentForm )
+GetControlHandle( ControlName, ParentForm )
+GetControlContainerHandle( ControlName, ParentForm )
+GetControlParentHandle( ControlName, ParentForm )    
+GetControlId( ControlName, ParentForm )
+GetControlType( ControlName, ParentForm )
+GetControlValue( ControlName, ParentForm )
+GetControlPageMap( ControlName, ParentForm ) 
 
-    
 
 
 
